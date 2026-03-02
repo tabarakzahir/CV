@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>CV – Tabarak Zahir</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #07071a;
+            --card: rgba(255, 255, 255, .04);
+            --b: rgba(255, 255, 255, .09);
+            --txt: #e8e8f8;
+            --muted: #7070a0;
+            --p: #7c5cfc;
+            --pi: #fc5c7d;
+            --tl: #43e8d8;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--txt);
+            min-height: 100vh;
+            padding: 36px 16px;
+            background-image: radial-gradient(ellipse 70% 40% at 20% -10%, rgba(124, 92, 252, .2) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 35% at 80% 110%, rgba(252, 92, 125, .14) 0%, transparent 60%)
+        }
+
+        .page {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px
+        }
+
+        /* Card base */
+        .c {
+            background: var(--card);
+            border: 1px solid var(--b);
+            border-radius: 16px;
+            padding: 26px 28px;
+            transition: box-shadow .25s
+        }
+
+        .c:hover {
+            box-shadow: 0 0 32px rgba(124, 92, 252, .12)
+        }
+
+        /* Section label */
+        .lbl {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--p);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .lbl::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(124, 92, 252, .4), transparent)
+        }
+
+        /* ── HERO ── */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap
+        }
+
+        .av {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--p), var(--pi));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(124, 92, 252, .3), 0 0 36px rgba(124, 92, 252, .4)
+        }
+
+        .hero-info h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff 30%, var(--p));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .hero-info .role {
+            font-family: 'Fira Code', monospace;
+            font-size: .85rem;
+            color: var(--tl);
+            margin: 5px 0 14px
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .chip {
+            background: rgba(124, 92, 252, .1);
+            border: 1px solid rgba(124, 92, 252, .3);
+            border-radius: 999px;
+            padding: 3px 13px;
+            font-size: .78rem;
+            color: var(--muted)
+        }
+
+        .chip b {
+            color: var(--txt)
+        }
+
+        /* ── TWO-COL ── */
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 18px
+        }
+
+        @media(max-width:650px) {
+            .row {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* About */
+        .about-txt {
+            font-size: .88rem;
+            color: var(--muted);
+            line-height: 1.75
+        }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0
+        }
+
+        .edu-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--p), var(--pi));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem
+        }
+
+        .edu-d {
+            font-size: .9rem;
+            font-weight: 600
+        }
+
+        .edu-s {
+            font-size: .8rem;
+            color: var(--tl)
+        }
+
+        .edu-y {
+            font-size: .73rem;
+            color: var(--muted);
+            font-family: 'Fira Code', monospace
+        }
+
+        /* Skills */
+        .sk {
+            margin-bottom: 14px
+        }
+
+        .sk:last-child {
+            margin-bottom: 0
+        }
+
+        .sk-lbl {
+            display: flex;
+            justify-content: space-between;
+            font-size: .82rem;
+            margin-bottom: 5px;
+            font-weight: 500
+        }
+
+        .sk-lbl span:last-child {
+            color: var(--muted);
+            font-family: 'Fira Code', monospace
+        }
+
+        .sk-bar {
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .sk-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--p), var(--pi))
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 14px
+        }
+
+        .tag {
+            background: rgba(67, 232, 216, .08);
+            border: 1px solid rgba(67, 232, 216, .2);
+            border-radius: 8px;
+            padding: 3px 11px;
+            font-size: .75rem;
+            color: var(--tl)
+        }
+
+        /* Experience */
+        .exp {
+            margin-bottom: 16px
+        }
+
+        .exp:last-child {
+            margin-bottom: 0
+        }
+
+        .exp-h {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start
+        }
+
+        .exp-t {
+            font-size: .95rem;
+            font-weight: 600
+        }
+
+        .exp-d {
+            font-size: .73rem;
+            color: var(--muted);
+            font-family: 'Fira Code', monospace;
+            white-space: nowrap
+        }
+
+        .exp-co {
+            font-size: .83rem;
+            color: var(--tl);
+            margin: 2px 0 6px
+        }
+
+        .exp ul {
+            list-style: none
+        }
+
+        .exp li {
+            font-size: .83rem;
+            color: var(--muted);
+            padding: 2px 0 2px 16px;
+            position: relative
+        }
+
+        .exp li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--p)
+        }
+
+        /* Projects */
+        .proj {
+            margin-bottom: 14px
+        }
+
+        .proj:last-child {
+            margin-bottom: 0
+        }
+
+        .proj-n {
+            font-size: .92rem;
+            font-weight: 600
+        }
+
+        .proj-t {
+            font-size: .72rem;
+            font-family: 'Fira Code', monospace;
+            color: var(--pi);
+            margin: 2px 0 5px
+        }
+
+        .proj-d {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        /* Languages / certs */
+        .lang {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px
+        }
+
+        .lang:last-child {
+            margin-bottom: 0
+        }
+
+        .dots {
+            display: flex;
+            gap: 4px
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1)
+        }
+
+        .dot.on {
+            background: var(--p);
+            box-shadow: 0 0 5px rgba(124, 92, 252, .6)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- HERO -->
+        <div class="c hero">
+            <div class="av">TZ</div>
+            <div class="hero-info">
+                <h1>Tabarak Zahir</h1>
+                <div class="role">&lt; CS Student · Developer · 4th Semester /&gt;</div>
+                <div class="chips">
+                    <div class="chip">📧 <b>tabarak.zahir@email.com</b></div>
+                    <div class="chip">📱 <b>+92 300 0000000</b></div>
+                    <div class="chip">🏛️ <b>Air University, Islamabad</b></div>
+                    <div class="chip">📍 <b>Islamabad, Pakistan</b></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="c">
+            <div class="lbl">About Me</div>
+            <p class="about-txt">
+                Motivated Computer Science student in my 4th semester at Air University Islamabad,
+                passionate about software development, problem-solving, and building real-world
+                applications. Experienced in OOP, web technologies, and data structures. Keen
+                interest in competitive programming and technology innovation.
+            </p>
+        </div>
+
+        <!-- MAIN ROW -->
+        <div class="row">
+            <div style="display:flex;flex-direction:column;gap:18px">
+
+                <!-- EXPERIENCE -->
+                <div class="c">
+                    <div class="lbl">Experience</div>
+                    <div class="exp">
+                        <div class="exp-h">
+                            <div class="exp-t">Web Developer Intern</div>
+                            <div class="exp-d">Summer 2025</div>
+                        </div>
+                        <div class="exp-co">Tech Startup – Islamabad</div>
+                        <ul>
+                            <li>Built and styled 5+ responsive web pages using HTML, CSS & JS.</li>
+                            <li>Collaborated with senior devs on a React-based dashboard project.</li>
+                        </ul>
+                    </div>
+                    <div class="exp">
+                        <div class="exp-h">
+                            <div class="exp-t">Freelance Developer</div>
+                            <div class="exp-d">2024 – Present</div>
+                        </div>
+                        <div class="exp-co">Self-Employed</div>
+                        <ul>
+                            <li>Delivered 4+ client websites with modern, responsive designs.</li>
+                            <li>Integrated APIs and contact forms for small businesses.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PROJECTS -->
+                <div class="c">
+                    <div class="lbl">Projects</div>
+                    <div class="proj">
+                        <div class="proj-n">🗺️ Food Delivery Route Planner</div>
+                        <div class="proj-t">C++ · Graph Algorithms · DSA</div>
+                        <div class="proj-d">Implemented shortest-path algorithms to optimise delivery routes on a city
+                            graph with visual output.</div>
+                    </div>
+                    <div class="proj">
+                        <div class="proj-n">📊 Student Grade System</div>
+                        <div class="proj-t">Python · File I/O · OOP</div>
+                        <div class="proj-d">Console-based CRUD system for managing student records and auto-calculating
+                            GPA scores.</div>
+                    </div>
+                    <div class="proj">
+                        <div class="proj-n">🧮 CO & Assembly Programs</div>
+                        <div class="proj-t">x86 Assembly · EMU8086</div>
+                        <div class="proj-d">Wrote assembly programs for arithmetic, loops, and memory management as part
+                            of coursework.</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:18px">
+
+                <!-- EDUCATION -->
+                <div class="c">
+                    <div class="lbl">Education</div>
+                    <div class="edu-item">
+                        <div class="edu-ico">🎓</div>
+                        <div>
+                            <div class="edu-d">BS Computer Science</div>
+                            <div class="edu-s">Air University, Islamabad</div>
+                            <div class="edu-y">2023 – Present · 4th Semester · CGPA 3.2</div>
+                        </div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-ico">📚</div>
+                        <div>
+                            <div class="edu-d">FSc Pre-Engineering</div>
+                            <div class="edu-s">Govt. College, Islamabad</div>
+                            <div class="edu-y">2021 – 2023 · Marks: 88%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SKILLS -->
+                <div class="c">
+                    <div class="lbl">Skills</div>
+                    <div class="sk">
+                        <div class="sk-lbl"><span>C / C++</span><span>85%</span></div>
+                        <div class="sk-bar">
+                            <div class="sk-fill" style="width:85%"></div>
+                        </div>
+                    </div>
+                    <div class="sk">
+                        <div class="sk-lbl"><span>HTML / CSS</span><span>90%</span></div>
+                        <div class="sk-bar">
+                            <div class="sk-fill" style="width:90%"></div>
+                        </div>
+                    </div>
+                    <div class="sk">
+                        <div class="sk-lbl"><span>Python</span><span>75%</span></div>
+                        <div class="sk-bar">
+                            <div class="sk-fill" style="width:75%"></div>
+                        </div>
+                    </div>
+                    <div class="sk">
+                        <div class="sk-lbl"><span>x86 Assembly</span><span>60%</span></div>
+                        <div class="sk-bar">
+                            <div class="sk-fill" style="width:60%"></div>
+                        </div>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Git</span><span class="tag">Linux</span>
+                        <span class="tag">OOP</span><span class="tag">DSA</span>
+                        <span class="tag">SQL</span><span class="tag">VS Code</span>
+                    </div>
+                </div>
+
+                <!-- LANGUAGES -->
+                <div class="c">
+                    <div class="lbl">Languages</div>
+                    <div class="lang"><span>Urdu</span>
+                        <div class="dots">
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                        </div>
+                    </div>
+                    <div class="lang"><span>English</span>
+                        <div class="dots">
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                    <div class="lang"><span>Pashto</span>
+                        <div class="dots">
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot on"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
